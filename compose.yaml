@@ -1,0 +1,10 @@
+services:
+  mitmproxy:
+    image: mitmproxy/mitmproxy:12.2.1
+    command: mitmweb --web-host 0.0.0.0 --set ssl_insecure=true --no-web-open-browser
+    tty: true
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    volumes:
+      - ./mitm-data:/home/mitmproxy/.mitmproxy
